@@ -4,10 +4,6 @@ import { createPinia } from 'pinia'
 import "@/styles/common.scss"
 import App from './App.vue'
 import router from './router'
-import { getCategoryAPI } from './apis/testAPI'
-getCategoryAPI().then(res => {
-  console.log(res.data)
-})
 
 
 const app = createApp(App)
