@@ -1,7 +1,8 @@
 import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import js from '@eslint/js'
-import pluginVue from 'eslint-plugin-vue'
+import pluginVue, { rules } from 'eslint-plugin-vue'
+import { ru } from 'element-plus/es/locale'
 
 export default defineConfig([
   {
@@ -16,6 +17,9 @@ export default defineConfig([
       globals: {
         ...globals.browser,
       },
+      rules:{
+       "vue/multi-word-component-names":0,
+      }
     },
   },
 
