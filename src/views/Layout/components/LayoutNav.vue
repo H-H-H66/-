@@ -1,14 +1,6 @@
 <script setup>
-import {getCategory} from '@/apis/Category'
-import { onMounted,ref } from 'vue';
-let categoryList=ref([])
-async function getCategoryList() {
-  const res=await getCategory()
-   categoryList.value=res.data.result
-}
-onMounted(()=>{
-  getCategoryList()
-})
+import {useCounterStore} from "@/stores/Category"
+const CounterStore=useCounterStore()
 </script>
 
 <template>
@@ -18,7 +10,10 @@ onMounted(()=>{
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
       <ul class="app-header-nav">
-        <li class="home" v-for=" c in  categoryList" :key="c.id">
+         <li class="home">
+          <RouterLink to="/">首页</RouterLink>
+        </li>
+        <li class="home" v-for=" c in  CounterStore.categoryList" :key="c.id">
           <RouterLink to="/">{{c.name}}</RouterLink>
         </li>
       </ul>
