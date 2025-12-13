@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-
+//引入初始化样式
+import "@/styles/common.scss"
 import App from './App.vue'
 import router from './router'
 import { getCategoryAPI } from './apis/testAPI'
