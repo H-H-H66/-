@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <h1>Homeproduct</h1>
-  </div>
+
+    <span>Homeproduct</span>
+ 
 </template>
 <script setup>
 </script>

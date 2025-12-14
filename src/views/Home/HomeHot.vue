@@ -1,7 +1,5 @@
 <template>
-  <div>
-    <h1>HomeHot</h1>
-  </div>
+      <span>HomeHot</span>
 </template>
 <script setup>
 </script>
