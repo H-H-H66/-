@@ -4,3 +4,10 @@ export function getHomeBanner() {
     url:"/home/banner"
   })
 }
+
+
+export function getHomeGoods() {
+  return httpInstance({
+    url:"/home/new",
+  })
+}
