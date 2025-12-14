@@ -1,34 +1,9 @@
 <script setup>
-import {getCategoryItem} from "@/apis/CategoryItem"
-import { ref, onMounted } from "vue";
-import { useRoute,onBeforeRouteUpdate } from "vue-router";
-import {getHomeBanner} from "@/apis/HomeBanner"
+import {useBanner} from "./useBanner/index"
 import HomeGoodsItem from "../Home/HomeGoodsItem.vue";
-const route = useRoute();
-const categoryId = ref({});
-async function getCategory(id=route.params.id) {
-  const res=await getCategoryItem(id)
-   categoryId.value = res.data.result;
-
-}
-onMounted(() => {
-getCategory()
-})
-//获取banner
-const banner=ref([])
-async function getBanner(){
-  const res=await getHomeBanner({
-    distributionSite:2
-  })
-  banner.value=res.data.result
-}
-onMounted(()=>{
-  getBanner()
-})
-onBeforeRouteUpdate((to)=>{
-  getCategory(to.params.id)
-})
-
+import {useCategory} from "./useCategory/index"
+const { banner } = useBanner();
+const { categoryId } = useCategory();
 </script>
 
 <template>
