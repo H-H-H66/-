@@ -1,15 +1,14 @@
 <script setup>
 import {getCategoryItem} from "@/apis/CategoryItem"
 import { ref, onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute,onBeforeRouteUpdate } from "vue-router";
 import {getHomeBanner} from "@/apis/HomeBanner"
 import HomeGoodsItem from "../Home/HomeGoodsItem.vue";
 const route = useRoute();
 const categoryId = ref({});
-async function getCategory() {
-  const res=await getCategoryItem(route.params.id)
+async function getCategory(id=route.params.id) {
+  const res=await getCategoryItem(id)
    categoryId.value = res.data.result;
-   console.log(categoryId.value)
 
 }
 onMounted(() => {
@@ -25,6 +24,9 @@ async function getBanner(){
 }
 onMounted(()=>{
   getBanner()
+})
+onBeforeRouteUpdate((to)=>{
+  getCategory(to.params.id)
 })
 
 </script>

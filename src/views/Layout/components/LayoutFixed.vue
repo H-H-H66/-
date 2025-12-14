@@ -15,7 +15,7 @@ const {y} = useScroll(window)
           <RouterLink to="/">首页</RouterLink>
         </li>
        <li class="home" v-for=" c in  CounterStore.categoryList" :key="c.id">
-          <RouterLink :to="`/category/${c.id}`">{{c.name}}</RouterLink>
+          <RouterLink active-class="active" :to="`/category/${c.id}`">{{c.name}}</RouterLink>
         </li>
         </ul>
       <div class="right">
