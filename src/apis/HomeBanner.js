@@ -1,7 +1,13 @@
 import httpInstance from "@/utils/http";
-export function getHomeBanner() {
+
+export function getHomeBanner(params={}) {
+  const {distributionSite="1"} = params
   return httpInstance({
-    url:"/home/banner"
+    url:"/home/banner",
+    params:{
+      distributionSite
+    }
+
   })
 }
 

@@ -2,6 +2,7 @@
 import {getCategoryItem} from "@/apis/CategoryItem"
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
+import {getHomeBanner} from "@/apis/HomeBanner"
 const route = useRoute();
 const categoryId = ref({});
 async function getCategory() {
@@ -11,6 +12,18 @@ async function getCategory() {
 onMounted(() => {
 getCategory()
 })
+//获取banner
+const banner=ref([])
+async function getBanner(){
+  const res=await getHomeBanner({
+    distributionSite:2
+  })
+  banner.value=res.data.result
+}
+onMounted(()=>{
+  getBanner()
+})
+
 </script>
 
 <template>
@@ -23,6 +36,14 @@ getCategory()
           <el-breadcrumb-item>{{ categoryId.name }}</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
+      <!-- 轮播图 -->
+  <div class="home-banner">
+    <el-carousel height="500px">
+      <el-carousel-item v-for="item in banner" :key="item.id">
+        <img :src="item.imgUrl" alt="">
+      </el-carousel-item>
+    </el-carousel>
+  </div>
     </div>
   </div>
 </template>
@@ -104,6 +125,16 @@ getCategory()
 
   .bread-container {
     padding: 25px 0;
+  }
+}
+.home-banner {
+  width: 1240px;
+  height: 500px;
+
+
+  img {
+    width: 100%;
+    height: 500px;
   }
 }
 </style>
