@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-
 import Login from '@/views/Login/index.vue'
 import Layout from '@/views/Layout/index.vue'
 import Home from '@/views/Home/index.vue'
@@ -16,7 +15,7 @@ const router = createRouter({
         component:Home
       },
       {
-        path:"category",
+        path:"category/:id",
         component:Category
       }
     ]
