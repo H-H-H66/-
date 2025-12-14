@@ -11,3 +11,9 @@ export function getHomeGoods() {
     url:"/home/new",
   })
 }
+//人气推荐
+export function getHomeCategory() {
+return httpInstance({
+  url:"/home/hot"
+})
+}

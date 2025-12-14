@@ -3,6 +3,7 @@ import HomeGoods from './HomeGoods.vue'
 import { ref, onMounted } from 'vue'
 import {getHomeGoods} from "@/apis/HomeBanner"
 const newList = ref([])
+//好物
 async function getNewList() {
   const res=await getHomeGoods()
    newList.value=res.data.result
@@ -10,6 +11,9 @@ async function getNewList() {
 onMounted(()=>{
   getNewList()
 })
+
+
+
 </script>
 
 <template>
@@ -26,6 +30,7 @@ onMounted(()=>{
   </ul>
    </HomeGoods>
   </div>
+
 
 </template>
 
@@ -67,4 +72,8 @@ onMounted(()=>{
     }
   }
 }
+
+
+
+
 </style>
