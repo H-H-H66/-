@@ -1,8 +1,8 @@
 <template>
   <div>
     <LayoutFixed></LayoutFixed>
+     <LayoutNav></LayoutNav>
     <LayoutHeader></LayoutHeader>
-    <LayoutNav></LayoutNav>
     <RouterView></RouterView>
     <LayoutFooter></LayoutFooter>
   </div>

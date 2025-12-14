@@ -3,11 +3,14 @@ import {getCategoryItem} from "@/apis/CategoryItem"
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import {getHomeBanner} from "@/apis/HomeBanner"
+import HomeGoodsItem from "../Home/HomeGoodsItem.vue";
 const route = useRoute();
 const categoryId = ref({});
 async function getCategory() {
   const res=await getCategoryItem(route.params.id)
    categoryId.value = res.data.result;
+   console.log(categoryId.value)
+
 }
 onMounted(() => {
 getCategory()
@@ -44,6 +47,26 @@ onMounted(()=>{
       </el-carousel-item>
     </el-carousel>
   </div>
+      <!-- 分类商品 -->
+<div class="sub-list">
+  <h3>全部分类</h3>
+  <ul>
+    <li v-for="i in categoryId.children" :key="i.id">
+      <RouterLink to="/">
+        <img :src="i.picture" />
+        <p>{{ i.name }}</p>
+      </RouterLink>
+    </li>
+  </ul>
+</div>
+<div class="ref-goods" v-for="item in categoryId.children" :key="item.id">
+  <div class="head">
+    <h3>- {{ item.name }}-</h3>
+  </div>
+  <div class="body">
+    <HomeGoodsItem v-for="good in item.goods" :goods="good" :key="good.id" />
+  </div>
+</div>
     </div>
   </div>
 </template>
