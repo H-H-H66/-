@@ -17,3 +17,9 @@ return httpInstance({
   url:"/home/hot"
 })
 }
+
+export function getHomeGoodsList() {
+  return httpInstance({
+    url:"/home/goods",
+  })
+}
