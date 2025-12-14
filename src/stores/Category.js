@@ -6,7 +6,6 @@ export const useCounterStore=defineStore("Category",()=>{
    async function getCategoryList(){
     const res=await getCategory()
    categoryList.value=res.data.result
-   console.log(categoryList.value)
    }
    return {
     categoryList,
