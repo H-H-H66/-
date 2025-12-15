@@ -1,6 +1,17 @@
 <script setup>
-
-
+import {ref,onMounted} from "vue"
+import {getCategoryFilterAPI} from "@/apis/CategoryItem"
+import { useRoute } from "vue-router"
+const route = useRoute()
+const subCategory = ref([])
+async function getSubCategory() {
+  const res=await getCategoryFilterAPI(route.params.id)
+  subCategory.value = res.data.result
+  console.log(res.data)
+}
+onMounted(() => {
+ getSubCategory()
+})
 </script>
 
 <template>
@@ -9,9 +20,9 @@
     <div class="bread-container">
       <el-breadcrumb separator=">">
         <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item :to="{ path: '/' }">居家
+        <el-breadcrumb-item :to="{ path: `/category/${subCategory.parentId}`}">{{subCategory.parentName}}
         </el-breadcrumb-item>
-        <el-breadcrumb-item>居家生活用品</el-breadcrumb-item>
+        <el-breadcrumb-item>{{subCategory.name}}</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <div class="sub-container">
