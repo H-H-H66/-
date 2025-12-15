@@ -8,6 +8,7 @@ const categoryId = ref({});
   async function getCategory(id=route.params.id) {
   const res=await getCategoryItem(id)
    categoryId.value = res.data.result;
+   console.log(categoryId.value)
 }
 onMounted(() => {
 getCategory()
