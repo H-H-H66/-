@@ -1,17 +1,36 @@
 <script setup>
 import {ref,onMounted} from "vue"
-import {getCategoryFilterAPI} from "@/apis/CategoryItem"
+import {getCategoryFilterAPI,getNavDataAPI} from "@/apis/CategoryItem"
 import { useRoute } from "vue-router"
+import HomeGoodsItem from "../Home/HomeGoodsItem.vue"
+//获取面包屑
 const route = useRoute()
 const subCategory = ref([])
 async function getSubCategory() {
   const res=await getCategoryFilterAPI(route.params.id)
   subCategory.value = res.data.result
-  console.log(res.data)
 }
 onMounted(() => {
  getSubCategory()
 })
+
+//获取列表数据
+const currentPage = ref([])
+const postData = ref({
+   categoryId: route.params.id,
+     page: 1,
+     pageSize: 20,
+     sortField: 'publishTime'
+})
+async function getPageData() {
+  const res =await getNavDataAPI(postData.value)
+  currentPage.value = res.data.result
+  console.log(currentPage.value)
+}
+onMounted(() => {
+  getPageData()
+})
+
 </script>
 
 <template>
@@ -33,6 +52,9 @@ onMounted(() => {
       </el-tabs>
       <div class="body">
          <!-- 商品列表-->
+      <HomeGoodsItem v-for="c in currentPage.items" :key="c.id" :goods="c">
+
+      </HomeGoodsItem>
       </div>
     </div>
   </div>
