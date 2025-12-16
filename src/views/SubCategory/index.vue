@@ -17,20 +17,39 @@ onMounted(() => {
 //获取列表数据
 const currentPage = ref([])
 const postData = ref({
-   categoryId: route.params.id,
+   categoryId:route.params.id,
      page: 1,
      pageSize: 20,
      sortField: 'publishTime'
 })
 async function getPageData() {
   const res =await getNavDataAPI(postData.value)
-  currentPage.value = res.data.result
+  currentPage.value = res.data.result.items
   console.log(currentPage.value)
 }
 onMounted(() => {
   getPageData()
 })
 
+//点击切换排序方式
+function handleClick() {
+  postData.value.page=1
+  getPageData()
+}
+
+
+//加载更多
+// 控制是否可以加载更多
+const disabled = ref(false)
+ const load= async()=>{
+  //获取下一页数据
+  postData.value.page++
+  const res=await getNavDataAPI(postData.value)
+  currentPage.value=[...currentPage.value,...res.data.result.items]
+ if(res.data.result.items.length===0){
+   disabled.value=true
+ }
+}
 </script>
 
 <template>
@@ -45,14 +64,14 @@ onMounted(() => {
       </el-breadcrumb>
     </div>
     <div class="sub-container">
-      <el-tabs>
+      <el-tabs v-model="postData.sortField" @tab-click="handleClick">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
-      <div class="body">
+      <div class="body" v-infinite-scroll="load" :infinite-scroll-disabled="disabled">
          <!-- 商品列表-->
-      <HomeGoodsItem v-for="c in currentPage.items" :key="c.id" :goods="c">
+      <HomeGoodsItem v-for="c in currentPage" :key="c.id" :goods="c">
 
       </HomeGoodsItem>
       </div>
