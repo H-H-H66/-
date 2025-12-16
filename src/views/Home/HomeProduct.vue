@@ -7,7 +7,6 @@ const goodsProduct = ref([]);
 async function getGoodsProduct() {
   const res=await getHomeGoodsList();
     goodsProduct.value=res.data.result
-    console.log(res.data.result)
 }
 onMounted(()=>{
   getGoodsProduct();
