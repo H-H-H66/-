@@ -116,8 +116,10 @@ onMounted(()=>{
             </div>
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
-              <DetailRight></DetailRight>
-              <DetailRight></DetailRight>
+              <!-- 24热榜 -->
+              <DetailRight :type="1"></DetailRight>
+              <!-- 专题推荐 -->
+              <DetailRight :type="2"></DetailRight>
             </div>
           </div>
         </div>
