@@ -3,6 +3,7 @@ import { ref,onMounted } from "vue"
 import {getDetail} from "@/apis/Detail"
 import { useRoute } from "vue-router"
 import DetailRight from "./components/DetailRight.vue"
+import Imageindex from "@/components/imageList/Imageindex.vue"
 const route = useRoute()
 const detaldataList = ref({})
 async function getDetailData() {
@@ -33,7 +34,7 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-
+              <imageindex></imageindex>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
