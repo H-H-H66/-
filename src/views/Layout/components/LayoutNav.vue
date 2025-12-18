@@ -1,11 +1,17 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import {userLogin} from "@/stores/useLogin"
-const {userInfo} = userLogin()
+const {userInfo, clearUserInfo} = userLogin()
   const router = useRouter()
   function redirect() {
     router.push({path:'/login'})
   }
+
+  // 退出登录
+  function confirmEvent() {
+    clearUserInfo()
+    router.push({path:'/login'})
+    }
 </script>
 <template>
   <nav class="app-topnav">
@@ -15,7 +21,7 @@ const {userInfo} = userLogin()
         <template v-if="userInfo?.token">
             <li><a href="javascript:;"><i class="iconfont icon-user"></i>{{userInfo.nickname}}</a></li>
             <li>
-              <el-popconfirm title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
+              <el-popconfirm @confirm="confirmEvent" title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
                <a href="javascript:;">退出登录</a>
               </template>

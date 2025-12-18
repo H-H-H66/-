@@ -1,6 +1,7 @@
 import {defineStore} from 'pinia'
 import {ref} from 'vue'
 import {useLogin} from "@/apis/useLogin"
+
 export const userLogin = defineStore('useLogin', ()=>{
   //定于管理用户的state
   const userInfo= ref({})
@@ -11,9 +12,14 @@ export const userLogin = defineStore('useLogin', ()=>{
      userInfo.value = res.data.result
      console.log(res.data)
   }
+  //清除用户信息
+  function clearUserInfo(){
+    userInfo.value = {}
+  }
   return {
     userInfo,
-    Userlogin
+    Userlogin,
+    clearUserInfo
 
   }
 },{
