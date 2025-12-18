@@ -1,5 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
+import {userLogin} from "@/stores/useLogin"
+const {userInfo} = userLogin()
   const router = useRouter()
   function redirect() {
     router.push({path:'/login'})
@@ -9,8 +11,9 @@ import { useRouter } from 'vue-router'
   <nav class="app-topnav">
     <div class="container">
       <ul>
-        <template v-if="false">
-            <li><a href="javascript:;"><i class="iconfont icon-user"></i>周杰伦</a></li>
+        <!-- 登陆后 -->
+        <template v-if="userInfo?.token">
+            <li><a href="javascript:;"><i class="iconfont icon-user"></i>{{userInfo.nickname}}</a></li>
             <li>
               <el-popconfirm title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
@@ -21,6 +24,7 @@ import { useRouter } from 'vue-router'
           <li><a href="javascript:;">我的订单</a></li>
           <li><a href="javascript:;">会员中心</a></li>
         </template>
+        <!-- 登陆前 -->
         <template v-else>
           <li><a href="javascript:;" @click="redirect">请先登录</a></li>
           <li><a href="javascript:;">帮助中心</a></li>
