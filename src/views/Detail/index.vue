@@ -9,6 +9,7 @@ const detaldataList = ref({})
 async function getDetailData() {
   const res=await getDetail(route.params.id)
     detaldataList.value=res.data.result
+    console.log(res.data)
 }
 onMounted(()=>{
   getDetailData()
@@ -34,7 +35,7 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <imageindex></imageindex>
+              <imageindex :image-list=" detaldataList.mainPictures"></imageindex>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
