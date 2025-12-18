@@ -4,6 +4,7 @@ import {getDetail} from "@/apis/Detail"
 import { useRoute } from "vue-router"
 import DetailRight from "./components/DetailRight.vue"
 import Imageindex from "@/components/imageList/Imageindex.vue"
+import XtxSku from "@/components/XtxSku/index.vue"
 const route = useRoute()
 const detaldataList = ref({})
 async function getDetailData() {
@@ -14,6 +15,11 @@ async function getDetailData() {
 onMounted(()=>{
   getDetailData()
 })
+
+//sku被操作时
+function updatasku(sku){
+  console.log(sku)
+}
 </script>
 
 <template>
@@ -84,7 +90,7 @@ onMounted(()=>{
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSku :goods="detaldataList" @change="updatasku"></XtxSku>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->
