@@ -1,9 +1,10 @@
 <script setup>
+import 'element-plus/theme-chalk/el-message.css'
 import { ref } from 'vue'
-import {useLogin} from "@/apis/useLogin"
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
-import 'element-plus/theme-chalk/el-message.css'
+import {userLogin} from "@/stores/useLogin"
+const {Userlogin} = userLogin()
 const router = useRouter()
 const formInfo=ref({
   account:"",
@@ -42,8 +43,7 @@ const {account,password}=formInfo.value
   formref.value.validate(async(valid) => {
 //valid为true时校验成功，false时校验失败
       if(valid){
-        const ref= await useLogin({account,password})
-        console.log(ref.data)
+       await Userlogin({account,password})
         //登录成功后提示信息
         ElMessage.success('登录成功')
         //登录成功后跳转到首页
