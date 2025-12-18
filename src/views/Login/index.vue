@@ -2,7 +2,8 @@
 import { ref } from 'vue'
 const formInfo=ref({
   account:"",
-  password:""
+  password:"",
+  agree:""
 })
 const rules=({
   account:[
@@ -11,6 +12,20 @@ const rules=({
   password:[
     {required:true,message:"密码不能为空",trigger:'blur'},
     {min:6,max:14,message:"密码长度不能小于6位或者大于14位",trigger:'blur'}
+  ],
+  agree:[
+    {
+      validator: (rule, value, callback) => {
+        //自定义校验逻辑
+        //这里只是简单的校验是否勾选了协议
+          if(value){
+            callback()
+          }
+          else{
+            callback(new Error('请同意隐私条款和服务条款'))
+          }
+      }
+    }
   ]
 })
 </script>
@@ -45,8 +60,8 @@ const rules=({
               <el-form-item label="密码" prop="password">
                 <el-input v-model="formInfo.password"/>
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox  size="large">
+              <el-form-item label-width="22px" prop="agree">
+                <el-checkbox  v-model="formInfo.agree" size="large">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
