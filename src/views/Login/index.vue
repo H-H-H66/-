@@ -28,6 +28,16 @@ const rules=({
     }
   ]
 })
+
+//获取form实例做统一校验
+const formref=ref(null)
+//调用实例方法
+function changeDate(){
+  formref.value.validate((valid) => {
+//valid为true时校验成功，false时校验失败
+
+  })
+}
 </script>
 
 
@@ -52,7 +62,7 @@ const rules=({
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form  :model="formInfo"  :rules="rules" label-position="right" label-width="60px"
+            <el-form  ref="formref" :model="formInfo"  :rules="rules" label-position="right" label-width="60px"
               status-icon>
               <el-form-item  label="账户" prop="account">
                 <el-input v-model="formInfo.account"/>
@@ -65,7 +75,7 @@ const rules=({
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="changeDate">点击登录</el-button>
             </el-form>
           </div>
         </div>
