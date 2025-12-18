@@ -2,7 +2,7 @@
 import { useRouter } from 'vue-router'
   const router = useRouter()
   function redirect() {
-    router.push('/login')
+    router.push({path:'/login'})
   }
 </script>
 <template>

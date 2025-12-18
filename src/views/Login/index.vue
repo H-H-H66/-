@@ -1,5 +1,10 @@
 <script setup>
 import { ref } from 'vue'
+import {useLogin} from "@/apis/useLogin"
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import 'element-plus/theme-chalk/el-message.css'
+const router = useRouter()
 const formInfo=ref({
   account:"",
   password:"",
@@ -33,9 +38,17 @@ const rules=({
 const formref=ref(null)
 //调用实例方法
 function changeDate(){
-  formref.value.validate((valid) => {
+const {account,password}=formInfo.value
+  formref.value.validate(async(valid) => {
 //valid为true时校验成功，false时校验失败
-
+      if(valid){
+        const ref= await useLogin({account,password})
+        console.log(ref.data)
+        //登录成功后提示信息
+        ElMessage.success('登录成功')
+        //登录成功后跳转到首页
+         router.replace({path:"/"})
+      }
   })
 }
 </script>
