@@ -3,8 +3,6 @@ import { ref,onMounted } from "vue"
 import {getDetail} from "@/apis/Detail"
 import { useRoute } from "vue-router"
 import DetailRight from "./components/DetailRight.vue"
-import Imageindex from "@/components/imageList/Imageindex.vue"
-import XtxSku from "@/components/XtxSku/index.vue"
 const route = useRoute()
 const detaldataList = ref({})
 async function getDetailData() {
@@ -41,7 +39,7 @@ function updatasku(sku){
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <imageindex :image-list=" detaldataList.mainPictures"></imageindex>
+              <XtsImageindex :image-list=" detaldataList.mainPictures"></XtsImageindex>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -90,7 +88,7 @@ function updatasku(sku){
                 </dl>
               </div>
               <!-- sku组件 -->
-              <XtxSku :goods="detaldataList" @change="updatasku"></XtxSku>
+              <XtsSku :goods="detaldataList" @change="updatasku"></XtsSku>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->
