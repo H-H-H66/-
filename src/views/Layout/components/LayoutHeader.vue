@@ -1,5 +1,6 @@
 <script setup>
 import {useCounterStore} from "@/stores/Category"
+import LayoutShopping from "./LayoutShopping.vue";
 const CounterStore=useCounterStore()
 </script>
 
@@ -22,7 +23,7 @@ const CounterStore=useCounterStore()
         <input type="text" placeholder="搜一搜">
       </div>
       <!-- 头部购物车 -->
-
+      <LayoutShopping></LayoutShopping>
     </div>
   </header>
 </template>
