@@ -2,6 +2,7 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import {userLogin} from "@/stores/useLogin"
+import { useRouter } from 'vue-router'
 const httpInstance = axios.create({
   baseURL:"http://pcapi-xiaotuxian-front-devtest.itheima.net",
   timeout:5000
@@ -29,6 +30,15 @@ httpInstance.interceptors.response.use(response => {
 }, error => {
   // 请求错误时做些事
    ElMessage.error(error.response.data.message)
+   //401token失效
+   if(error.response.status === 401){
+    const router = useRouter()
+     const {clearUserInfo}=userLogin()
+     clearUserInfo()
+     //跳转到登录页面
+      router.push('/login')
+
+   }
   return Promise.reject(error)
 })
 
