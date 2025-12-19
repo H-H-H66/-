@@ -1,22 +1,51 @@
 <script setup>
+import { ElMessage } from 'element-plus'
 import { ref,onMounted } from "vue"
 import {getDetail} from "@/apis/Detail"
 import { useRoute } from "vue-router"
 import DetailRight from "./components/DetailRight.vue"
+import {useCarStore} from "@/stores/CarStore"
+const cartStore=useCarStore()
 const route = useRoute()
 const detaldataList = ref({})
+// 商品数量
+const count = ref(1)
+function numChange(count){
+  console.log(count.value)
+}
+
 async function getDetailData() {
   const res=await getDetail(route.params.id)
     detaldataList.value=res.data.result
-    console.log(res.data)
 }
 onMounted(()=>{
   getDetailData()
 })
 
-//sku被操作时
+//sku被操作
+let skuObj={}
 function updatasku(sku){
-  console.log(sku)
+  skuObj=sku
+}
+
+
+//添加购物车
+function addCartlist(){
+if(skuObj.skuId){
+  //添加到购物车--响应action
+  cartStore.addCart({
+    id:detaldataList.value.id,
+    name:detaldataList.value.name,
+    pictrue:detaldataList.value.mainPictures[0],
+    price:detaldataList.value.price,
+    count:count.value,
+    skuId:skuObj.skuId,
+    attrsText:skuObj.specsText,
+    selected:true,
+  })
+}else{
+ElMessage.warning('请选择商品规格')
+}
 }
 </script>
 
@@ -90,10 +119,10 @@ function updatasku(sku){
               <!-- sku组件 -->
               <XtsSku :goods="detaldataList" @change="updatasku"></XtsSku>
               <!-- 数据组件 -->
-
+               <el-input-number v-model="count"  @change="numChange" />
               <!-- 按钮组件 -->
               <div>
-                <el-button size="large" class="btn">
+                <el-button size="large" class="btn" @click="addCartlist">
                   加入购物车
                 </el-button>
               </div>
