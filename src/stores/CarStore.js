@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 export  const useCarStore = defineStore("CarStore", ()=>{
   // 定义状态
   const CarStoredata = ref([]);
@@ -26,10 +26,25 @@ const item=CarStoredata.value.find((item)=>{
       return item.skuId!==skuId
     })
   }
+  //计算商品价格功能
+  //总数
+  const CountData=computed(()=>{
+   return CarStoredata.value.reduce((a,c)=>{
+      return a+c.count
+    },0)
+  })
+  //总价格
+  const PriceData=computed(()=>{
+    return CarStoredata.value.reduce((a,c)=>{
+      return a+c.price*c.count
+    },0)
+  })
   return{
     CarStoredata,
     addCart,
-    deleCart
+    deleCart,
+    CountData,
+    PriceData
   }
 },
 {

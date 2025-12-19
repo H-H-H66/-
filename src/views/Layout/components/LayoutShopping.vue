@@ -1,9 +1,9 @@
 <script setup>
 import {useCarStore} from "@/stores/CarStore"
 import { storeToRefs } from "pinia"
-const {CarStoredata}=storeToRefs(useCarStore())
+const {CarStoredata,CountData,PriceData}=storeToRefs(useCarStore())
 const {deleCart}=useCarStore()
-console.log(CarStoredata)
+console.log(CarStoredata.value)
 function deleCarts(skuId){
   deleCart(skuId)
 }
@@ -37,8 +37,8 @@ function deleCarts(skuId){
       </div>
       <div class="foot">
         <div class="total">
-          <p>共 10 件商品</p>
-          <p>&yen; 100.00 </p>
+          <p>共{{CountData}}件商品</p>
+          <p>&yen; {{PriceData}} </p>
         </div>
         <el-button size="large" type="primary" >去购物车结算</el-button>
       </div>
