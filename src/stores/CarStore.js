@@ -19,9 +19,17 @@ const item=CarStoredata.value.find((item)=>{
     CarStoredata.value.push(detaldataList)
   }
   }
+
+  //删除功能
+  function deleCart(skuId){
+   CarStoredata.value=CarStoredata.value.filter((item)=>{
+      return item.skuId!==skuId
+    })
+  }
   return{
     CarStoredata,
-    addCart
+    addCart,
+    deleCart
   }
 },
 {
