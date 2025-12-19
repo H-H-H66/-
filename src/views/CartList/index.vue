@@ -2,8 +2,15 @@
 import {useCarStore} from "@/stores/CarStore"
 import { storeToRefs } from "pinia";
 const {CarStoredata}=storeToRefs(useCarStore())
+const {selectCart}=useCarStore()
+console.log(CarStoredata.value)
+function changeSelect(i,selected){
+console.log(i,selected)
+//store CarStoredata 数组 无法知道要修改谁的选中状态
+//要知道skuId 才能找到要修改的对象
+selectCart(i.skuId,selected)
 
-
+}
 </script>
 
 <template>
@@ -27,7 +34,8 @@ const {CarStoredata}=storeToRefs(useCarStore())
           <tbody>
             <tr v-for="i in CarStoredata" :key="i.id">
               <td>
-                <el-checkbox />
+                <!-- 单选框 -->
+                <el-checkbox :model-value="i.selected" @change="(selected)=>{changeSelect(i,selected)}"/>
               </td>
               <td>
                 <div class="goods">

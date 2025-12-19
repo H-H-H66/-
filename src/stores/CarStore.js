@@ -26,6 +26,15 @@ const item=CarStoredata.value.find((item)=>{
       return item.skuId!==skuId
     })
   }
+//单选框
+  function selectCart(skuId,selected){
+   CarStoredata.value.find((item)=>{
+        if(item.skuId===skuId){
+          item.selected=selected
+        }
+      })
+  }
+
   //计算商品价格功能
   //总数
   const CountData=computed(()=>{
@@ -44,7 +53,8 @@ const item=CarStoredata.value.find((item)=>{
     addCart,
     deleCart,
     CountData,
-    PriceData
+    PriceData,
+    selectCart
   }
 },
 {
