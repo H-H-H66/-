@@ -1,11 +1,16 @@
 <script setup>
 import {useCarStore} from "@/stores/CarStore"
 import { storeToRefs } from "pinia"
+import { useRouter } from "vue-router"
+const router=useRouter()
 const {CarStoredata,CountData,PriceData}=storeToRefs(useCarStore())
 const {deleCart}=useCarStore()
 console.log(CarStoredata.value)
 function deleCarts(skuId){
   deleCart(skuId)
+}
+function Jumprouter(){
+  router.push({path:'/cartlist'})
 }
 </script>
 
@@ -40,7 +45,7 @@ function deleCarts(skuId){
           <p>共{{CountData}}件商品</p>
           <p>&yen; {{PriceData}} </p>
         </div>
-        <el-button size="large" type="primary" >去购物车结算</el-button>
+        <el-button size="large" type="primary" @click="Jumprouter">去购物车结算</el-button>
       </div>
     </div>
 </div>
