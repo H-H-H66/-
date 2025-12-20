@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import {userLogin} from "./useLogin"
-import {getCartList,addCartList} from "@/apis/CartList"
+import {getCartList,addCartList,deleteCartList} from "@/apis/CartList"
 export  const useCarStore = defineStore("CarStore", ()=>{
   //是否由登录状态决定
   const userToken=userLogin()
@@ -19,8 +19,7 @@ if(isLogin.value){
   //登录之后加入购物车
    await addCartList({skuId,count})
    //重新获取购物车数据
-   const res=await getCartList()
-   CarStoredata.value=res.data.result
+  updateCart()
 }else{
 //未登录状态
 //添加购物车操作
@@ -40,11 +39,21 @@ const item=CarStoredata.value.find((item)=>{
 }
 
   //删除功能
-  function deleCart(skuId){
+async function deleCart(skuId){
+if(isLogin.value){
+  await deleteCartList([skuId])
+  updateCart()
+}else{
    CarStoredata.value=CarStoredata.value.filter((item)=>{
       return item.skuId!==skuId
     })
   }
+}
+//封装更新购物车数据
+async function updateCart(){
+  const res=await getCartList()
+   CarStoredata.value=res.data.result
+}
 //单选框
   function selectCart(skuId,selected){
    CarStoredata.value.find((item)=>{

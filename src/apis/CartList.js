@@ -17,3 +17,15 @@ return httpInstance({
   }
 })
 }
+
+//删除-购物车商品
+export function deleteCartList(ids) {
+  return httpInstance({
+    url:"/member/cart",
+    method:"delete",
+    data:{
+      ids
+    }
+  })
+}
+
