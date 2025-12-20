@@ -29,3 +29,11 @@ export function deleteCartList(ids) {
   })
 }
 
+//用户登录时合并购物车
+export function mergeCart(data) {
+return httpInstance({
+  url:"/member/cart/merge",
+  method:"post",
+  data
+})
+}

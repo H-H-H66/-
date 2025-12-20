@@ -120,7 +120,8 @@ const selectPrice=computed(()=>{
     Allselects,
     selectCount,
     selectPrice,
-    clearCart
+    clearCart,
+    updateCart
   }
 },
 {

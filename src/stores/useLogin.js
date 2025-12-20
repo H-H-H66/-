@@ -2,8 +2,13 @@ import {defineStore} from 'pinia'
 import {ref} from 'vue'
 import {useLogin} from "@/apis/useLogin"
 import {useCarStore} from "./CarStore"
+import {mergeCart} from "@/apis/CartList"
+import { storeToRefs } from 'pinia'
+
 export const userLogin = defineStore('useLogin', ()=>{
-  const {clearCart}=useCarStore()
+  const {CarStoredata}=storeToRefs(useCarStore())
+  //清除用户信息
+  const {clearCart,updateCart}=useCarStore()
   //定于管理用户的state
   const userInfo= ref({})
   //定义登录方法
@@ -11,7 +16,15 @@ export const userLogin = defineStore('useLogin', ()=>{
     //调用登录接口
     const res =await useLogin({account,password})
      userInfo.value = res.data.result
-     console.log(res.data)
+      //合并购物车
+     await mergeCart(CarStoredata.value.map((item)=>{
+        return {
+          skuId:item.skuId,
+          count:item.count,
+          selected:item.selected
+        }
+      }))
+      updateCart()
   }
   //清除用户信息
   function clearUserInfo(){
