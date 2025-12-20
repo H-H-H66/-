@@ -48,13 +48,30 @@ const item=CarStoredata.value.find((item)=>{
       return a+c.price*c.count
     },0)
   })
+
+  //全选或全不选
+  const selectAll=computed(()=>{
+    return CarStoredata.value.every((item)=>{
+      return item.selected===true
+    })
+  })
+
+  function Allselects(selected){
+  CarStoredata.value.filter((item)=>{
+      return item.selected=selected
+    })
+
+  }
+
   return{
     CarStoredata,
     addCart,
     deleCart,
     CountData,
     PriceData,
-    selectCart
+    selectCart,
+    selectAll,
+    Allselects
   }
 },
 {

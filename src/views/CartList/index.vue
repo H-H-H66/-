@@ -1,15 +1,18 @@
 <script setup>
 import {useCarStore} from "@/stores/CarStore"
 import { storeToRefs } from "pinia";
-const {CarStoredata}=storeToRefs(useCarStore())
-const {selectCart}=useCarStore()
+const {CarStoredata,selectAll}=storeToRefs(useCarStore())
+const {selectCart,Allselects}=useCarStore()
 console.log(CarStoredata.value)
 function changeSelect(i,selected){
 console.log(i,selected)
 //store CarStoredata 数组 无法知道要修改谁的选中状态
 //要知道skuId 才能找到要修改的对象
 selectCart(i.skuId,selected)
-
+}
+//全选或全不选
+function Allselect(selected){
+Allselects(selected)
 }
 </script>
 
@@ -21,7 +24,7 @@ selectCart(i.skuId,selected)
           <thead>
             <tr>
               <th width="120">
-                <el-checkbox/>
+                <el-checkbox :model-value="selectAll" @change="Allselect"/>
               </th>
               <th width="400">商品信息</th>
               <th width="220">单价</th>
