@@ -38,7 +38,7 @@ const item=CarStoredata.value.find((item)=>{
 
 }
 
-  //删除功能
+//删除功能
 async function deleCart(skuId){
 if(isLogin.value){
   await deleteCartList([skuId])
@@ -53,6 +53,10 @@ if(isLogin.value){
 async function updateCart(){
   const res=await getCartList()
    CarStoredata.value=res.data.result
+}
+//退出登录清除购物车
+function clearCart(){
+  CarStoredata.value=[]
 }
 //单选框
   function selectCart(skuId,selected){
@@ -115,7 +119,8 @@ const selectPrice=computed(()=>{
     selectAll,
     Allselects,
     selectCount,
-    selectPrice
+    selectPrice,
+    clearCart
   }
 },
 {
