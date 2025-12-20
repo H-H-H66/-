@@ -57,11 +57,25 @@ const item=CarStoredata.value.find((item)=>{
   })
 
   function Allselects(selected){
-  CarStoredata.value.filter((item)=>{
+  CarStoredata.value.forEach((item)=>{
       return item.selected=selected
     })
-
   }
+
+//勾选的数量
+const selectCount=computed(()=>{
+  return CarStoredata.value.filter((item)=>{
+    return item.selected}).reduce((a,c)=>{
+      return a+c.count
+    },0)
+})
+//商品价格的和并
+const selectPrice=computed(()=>{
+  return CarStoredata.value.filter((item)=>{
+    return item.selected}).reduce((a,c)=>{
+      return a+c.price*c.count
+  },0)
+})
 
   return{
     CarStoredata,
@@ -71,7 +85,9 @@ const item=CarStoredata.value.find((item)=>{
     PriceData,
     selectCart,
     selectAll,
-    Allselects
+    Allselects,
+    selectCount,
+    selectPrice
   }
 },
 {

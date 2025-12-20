@@ -1,7 +1,7 @@
 <script setup>
 import {useCarStore} from "@/stores/CarStore"
 import { storeToRefs } from "pinia";
-const {CarStoredata,selectAll}=storeToRefs(useCarStore())
+const {CarStoredata,selectAll,selectCount,selectPrice}=storeToRefs(useCarStore())
 const {selectCart,Allselects}=useCarStore()
 console.log(CarStoredata.value)
 function changeSelect(i,selected){
@@ -85,8 +85,8 @@ Allselects(selected)
       <!-- 操作栏 -->
       <div class="action">
         <div class="batch">
-          共 10 件商品，已选择 2 件，商品合计：
-          <span class="red">¥ 200.00 </span>
+          共 {{CarStoredata.length}} 件商品，已选择 {{selectCount}}件，商品合计：
+          <span class="red">¥ {{selectPrice}} </span>
         </div>
         <div class="total">
           <el-button size="large" type="primary" >下单结算</el-button>
