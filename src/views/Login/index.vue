@@ -1,5 +1,4 @@
 <script setup>
-
 import 'element-plus/theme-chalk/el-message.css'
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -8,8 +7,8 @@ import {userLogin} from "@/stores/useLogin"
 const {Userlogin} = userLogin()
 const router = useRouter()
 const formInfo=ref({
-  account:"",
-  password:"",
+  account:"12056258282",
+  password:"hm#qd@23!",
   agree:""
 })
 const rules=({

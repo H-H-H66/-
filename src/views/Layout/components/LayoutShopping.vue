@@ -5,7 +5,6 @@ import { useRouter } from "vue-router"
 const router=useRouter()
 const {CarStoredata,CountData,PriceData}=storeToRefs(useCarStore())
 const {deleCart}=useCarStore()
-console.log(CarStoredata.value)
 function deleCarts(skuId){
   deleCart(skuId)
 }
@@ -24,7 +23,7 @@ function Jumprouter(){
 
         <div class="item" v-for="i in CarStoredata" :key="i">
           <RouterLink to="">
-            <img :src="i.pictrue" alt="" />
+            <img :src="i.picture" alt="" />
             <div class="center">
               <p class="name ellipsis-2">
                 {{ i.name }}
