@@ -5,7 +5,7 @@ import {userLogin} from "@/stores/useLogin"
 import { useRouter } from 'vue-router'
 const httpInstance = axios.create({
   baseURL:"http://pcapi-xiaotuxian-front-devtest.itheima.net",
-  timeout:5000
+  timeout:100000
 })
 
 //axios请求拦截器
