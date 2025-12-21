@@ -8,7 +8,6 @@ const payInfo = ref({})
 async function getPayInfo() {
   const res=await getOrderDetail(route.query.id)
   payInfo.value=res.data.result
-  console.log(payInfo.value)
 }
 onMounted(() => {
   getPayInfo()
