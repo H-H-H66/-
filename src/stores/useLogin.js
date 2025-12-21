@@ -16,6 +16,7 @@ export const userLogin = defineStore('useLogin', ()=>{
     //调用登录接口
     const res =await useLogin({account,password})
      userInfo.value = res.data.result
+     console.log("777777777",userInfo.value)
       //合并购物车
      await mergeCart(CarStoredata.value.map((item)=>{
         return {

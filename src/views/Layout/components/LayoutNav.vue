@@ -6,7 +6,9 @@ const {userInfo, clearUserInfo} = userLogin()
   function redirect() {
     router.push({path:'/login'})
   }
-
+function UserVip(){
+  router.push({path:'/member'})
+}
   // 退出登录
   function confirmEvent() {
     clearUserInfo()
@@ -28,7 +30,7 @@ const {userInfo, clearUserInfo} = userLogin()
               </el-popconfirm>
               </li>
           <li><a href="javascript:;">我的订单</a></li>
-          <li><a href="javascript:;">会员中心</a></li>
+          <li><a href="javascript:;" @click="UserVip">会员中心</a></li>
         </template>
         <!-- 登陆前 -->
         <template v-else>

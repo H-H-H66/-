@@ -1,5 +1,20 @@
 <script setup>
-const userStore = {}
+import { storeToRefs } from "pinia";
+import {userLogin} from "@/stores/useLogin"
+import {getLikeListAPI} from "@/apis/useLogin"
+import { onMounted,ref } from "vue";
+import HomeGoodsItem from "@/views/Home/HomeGoodsItem.vue"
+const {userInfo} = storeToRefs(userLogin())
+
+const likeList = ref([])
+async function getLikeList() {
+  const res=await getLikeListAPI({ limit: 4 })
+  likeList.value=res.data.result
+  console.log("likeList",likeList.value)
+}
+onMounted(()=>{
+  getLikeList()
+})
 </script>
 
 <template>
@@ -7,9 +22,9 @@ const userStore = {}
     <!-- 用户信息 -->
     <div class="user-meta">
       <div class="avatar">
-        <img :src="userStore.userInfo?.avatar" />
+        <img :src="userInfo?.avatar" />
       </div>
-      <h4>{{ userStore.userInfo?.account }}</h4>
+      <h4>{{ userInfo?.account }}</h4>
     </div>
     <div class="item">
       <a href="javascript:;">
@@ -32,7 +47,7 @@ const userStore = {}
         <h4 data-v-bcb266e0="">猜你喜欢</h4>
       </div>
       <div class="goods-list">
-        <!-- <GoodsItem v-for="good in likeList" :key="good.id" :good="good" /> -->
+        <HomeGoodsItem v-for="goods in likeList" :key="goods.id" :goods="goods" />
       </div>
     </div>
   </div>
