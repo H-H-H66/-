@@ -9,6 +9,9 @@ import CartList from "@/views/CartList/index.vue"
 import Checkout from "@/views/Checkout/index.vue"
 import Payment from "@/views/Payment/index.vue"
 import PayBack from "@/views/Payment/PayBack.vue"
+import MemberCenter from "@/views/MemberCenter/index.vue"
+import Myorder  from '@/views/MemberCenter/components/Myorder.vue'
+import PersonalCenter from '@/views/MemberCenter/components/PersonalCenter.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -47,6 +50,20 @@ const router = createRouter({
       {
         path:"paycallback",
         component:PayBack
+      },
+      {
+        path:"member",
+        component:MemberCenter,
+        children:[
+          {
+            path:"user",
+            component:PersonalCenter,
+          },
+          {
+            path:"order",
+            component:Myorder,
+          }
+        ]
       }
 
 
