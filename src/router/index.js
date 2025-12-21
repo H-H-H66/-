@@ -56,7 +56,7 @@ const router = createRouter({
         component:MemberCenter,
         children:[
           {
-            path:"user",
+            path:"",
             component:PersonalCenter,
           },
           {
