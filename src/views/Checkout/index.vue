@@ -4,7 +4,7 @@ import {useRouter} from "vue-router"
 import {onMounted, ref} from "vue"
 import {useCarStore} from "@/stores/CarStore"
 const {updateCart}=useCarStore()
-const router = useRouter()
+const route= useRouter()
 const checkInfo = ref({})  // 订单对象
 const curAddress = ref({})  // 地址对象
 async function getCheckInfo(){
@@ -62,7 +62,7 @@ async function gotoPay(){
     addressId:curAddress.value.id
   })
   const oldId=res.data.result.id
- router.push({
+ route.push({
   path:"/payment",
   query:{
     id:oldId

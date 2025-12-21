@@ -1,6 +1,19 @@
 <script setup>
-
-const payInfo = {}
+import {getOrderDetail} from "@/apis/Checkout"
+import {onMounted, ref} from "vue"
+import {useRoute} from "vue-router"
+//获取订单数据
+const route = useRoute()
+const payInfo = ref({})
+const payUrl = ref("")
+async function getPayInfo() {
+  const res=await getOrderDetail(route.query.id)
+  payInfo.value=res.data.result
+  console.log(payInfo.value)
+}
+onMounted(() => {
+  getPayInfo()
+})
 </script>
 
 

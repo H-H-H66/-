@@ -16,3 +16,10 @@ export function createOrder(data){
     data
   })
 }
+
+//获取订单详情--支付信息
+export function getOrderDetail(id){
+  return httpInstance({
+    url:`/member/order/${id}`
+  })
+}
