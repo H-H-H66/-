@@ -1,18 +1,28 @@
 <script setup>
 import {useCarStore} from "@/stores/CarStore"
 import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
+
 const {CarStoredata,selectAll,selectCount,selectPrice}=storeToRefs(useCarStore())
-const {selectCart,Allselects}=useCarStore()
-console.log(CarStoredata.value)
+const {selectCart,Allselects,deleCart}=useCarStore()
 function changeSelect(i,selected){
 console.log(i,selected)
 //store CarStoredata 数组 无法知道要修改谁的选中状态
 //要知道skuId 才能找到要修改的对象
 selectCart(i.skuId,selected)
 }
+function delCart(i){
+  deleCart(i.skuId)
+}
 //全选或全不选
 function Allselect(selected){
 Allselects(selected)
+}
+
+//跳转路由
+const router = useRouter();
+function redirects() {
+  router.replace({path:"/checkout"});
 }
 </script>
 
@@ -89,7 +99,7 @@ Allselects(selected)
           <span class="red">¥ {{selectPrice}} </span>
         </div>
         <div class="total">
-          <el-button size="large" type="primary" >下单结算</el-button>
+          <el-button size="large" type="primary" @click="redirects">下单结算</el-button>
         </div>
       </div>
     </div>
