@@ -26,11 +26,17 @@ async function getOrderList() {
 onMounted(()=>{
   getOrderList()
 })
+
+// tab切换
+function handleClick(tab) {
+  params.value.orderState=tab
+  getOrderList()
+}
 </script>
 
 <template>
   <div class="order-container">
-    <el-tabs>
+    <el-tabs @tab-change="handleClick" >
       <!-- tab切换 -->
       <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" />
 
