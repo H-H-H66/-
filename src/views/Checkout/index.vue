@@ -21,6 +21,18 @@ onMounted(() => {
 
 // 切换地址弹框显示与隐藏
 const toggleFlag = ref(false)
+
+//点击显示高亮
+const addFlag = ref({})
+function activeinfo(item){
+  addFlag.value=item
+  curAddress.value=addFlag.value
+}
+function confirm(){
+   toggleFlag.value=false
+   addFlag.value={}
+
+}
 </script>
 
 <template>
@@ -123,7 +135,7 @@ const toggleFlag = ref(false)
   <!-- 切换地址 -->
    <el-dialog title="切换收货地址" width="30%" center v-model="toggleFlag">
   <div class="addressWrapper">
-    <div class="text item" v-for="item in checkInfo.userAddresses"  :key="item.id">
+    <div class="text item" :class="{active:addFlag.id===item.id}"  @click="activeinfo(item)" v-for="item in checkInfo.userAddresses"  :key="item.id">
       <ul>
       <li><span>收<i />货<i />人：</span>{{ item.receiver }} </li>
       <li><span>联系方式：</span>{{ item.contact }}</li>
@@ -134,7 +146,7 @@ const toggleFlag = ref(false)
   <template #footer>
     <span class="dialog-footer">
       <el-button>取消</el-button>
-      <el-button type="primary">确定</el-button>
+      <el-button type="primary" @click="confirm">确定</el-button>
     </span>
   </template>
 </el-dialog>
