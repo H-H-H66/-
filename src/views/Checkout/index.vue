@@ -1,6 +1,10 @@
 <script setup>
-import {getCheckout} from "@/apis/Checkout.js"
+import {getCheckout,createOrder} from "@/apis/Checkout.js"
+import {useRouter} from "vue-router"
 import {onMounted, ref} from "vue"
+import {useCarStore} from "@/stores/CarStore"
+const {updateCart}=useCarStore()
+const router = useRouter()
 const checkInfo = ref({})  // 订单对象
 const curAddress = ref({})  // 地址对象
 async function getCheckInfo(){
@@ -15,24 +19,62 @@ async function getCheckInfo(){
     curAddress.value=item
    console.log(checkInfo.value)
 }
+
 onMounted(() => {
   getCheckInfo()
-})
 
+})
 // 切换地址弹框显示与隐藏
 const toggleFlag = ref(false)
 
 //点击显示高亮
 const addFlag = ref({})
 function activeinfo(item){
+  //保存active点击那个地址
   addFlag.value=item
-  curAddress.value=addFlag.value
 }
+//确认
 function confirm(){
+  curAddress.value=addFlag.value
    toggleFlag.value=false
    addFlag.value={}
 
 }
+//取消
+function confirms(){
+   toggleFlag.value=false
+   addFlag.value={}
+}
+
+//点击跳转到支付订单
+async function gotoPay(){
+  const res=await createOrder({
+    deliveryTimeType:1,
+    payType:1,
+    payChannel:1,
+    buyerMessage:"",
+    goods:checkInfo.value.goods.map(item=>{
+      return {
+      skuId:item.skuId,
+      count:item.count,
+      }
+    }),
+    addressId:curAddress.value.id
+  })
+  const oldId=res.data.result.id
+ router.push({
+  path:"/payment",
+  query:{
+    id:oldId
+  }
+ })
+ //更新购物车
+ updateCart()
+}
+
+
+
+
 </script>
 
 <template>
@@ -127,7 +169,7 @@ function confirm(){
         </div>
         <!-- 提交订单 -->
         <div class="submit">
-          <el-button type="primary" size="large" >提交订单</el-button>
+          <el-button type="primary" size="large" @click="gotoPay" >提交订单</el-button>
         </div>
       </div>
     </div>
@@ -145,7 +187,7 @@ function confirm(){
   </div>
   <template #footer>
     <span class="dialog-footer">
-      <el-button>取消</el-button>
+      <el-button @click="confirms">取消</el-button>
       <el-button type="primary" @click="confirm">确定</el-button>
     </span>
   </template>
