@@ -16,11 +16,12 @@ const orderList = ref([])
 const params=ref({
   orderState: 0,
   page: 1,
-  pageSize: 10
+  pageSize: 2
 })
 async function getOrderList() {
   const res=await getUserOrderList(params.value)
    orderList.value=res.data.result.items
+   total.value=res.data.result.counts
    console.log(res.data)
 }
 onMounted(()=>{
@@ -31,6 +32,12 @@ onMounted(()=>{
 function handleClick(tab) {
   params.value.orderState=tab
   getOrderList()
+}
+//分页
+const total=ref(0)
+function pageCurrent(page){
+ params.value.page=page
+ getOrderList()
 }
 </script>
 
@@ -114,7 +121,7 @@ function handleClick(tab) {
           </div>
           <!-- 分页 -->
           <div class="pagination-container">
-            <el-pagination background layout="prev, pager, next" />
+            <el-pagination @current-change="pageCurrent" background :total="total" :page-size="params.pageSize" layout="prev, pager, next" />
           </div>
         </div>
       </div>
