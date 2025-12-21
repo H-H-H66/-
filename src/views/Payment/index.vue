@@ -5,7 +5,6 @@ import {useRoute} from "vue-router"
 //获取订单数据
 const route = useRoute()
 const payInfo = ref({})
-const payUrl = ref("")
 async function getPayInfo() {
   const res=await getOrderDetail(route.query.id)
   payInfo.value=res.data.result
@@ -14,6 +13,12 @@ async function getPayInfo() {
 onMounted(() => {
   getPayInfo()
 })
+
+// 支付地址
+const baseURL = 'http://pcapi-xiaotuxian-front-devtest.itheima.net/'
+const backURL = 'http://127.0.0.1:5173/paycallback'
+const redirectUrl = encodeURIComponent(backURL)
+const payUrl = `${baseURL}pay/aliPay?orderId=${route.query.id}&redirect=${redirectUrl}`
 </script>
 
 
